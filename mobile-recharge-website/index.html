@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Fast, simple mobile recharge demo website." />
+  <title>QuickCharge — Instant Mobile Recharge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="QuickCharge home">
+        <span class="brand-mark">ϟ</span><span>quick<span class="brand-accent">charge</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#plans">Recharge Plans</a><a href="#offers">Offers</a>
+        <a href="#about">About Us</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#recharge">Recharge now <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-glow glow-one"></div><div class="hero-glow glow-two"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse-dot"></span> SIMPLE. SECURE. INSTANT.</div>
+          <h1>Your phone.<br><span>Always connected.</span></h1>
+          <p>Recharge in seconds, discover plans that fit your lifestyle, and get back to what matters.</p>
+          <div class="hero-points"><span>✓ No hidden charges</span><span>✓ Easy plan discovery</span></div>
+          <a href="#recharge" class="text-link">Start a recharge <span>→</span></a>
+        </div>
+        <div class="hero-visual" aria-label="Mobile phone illustration">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="float-card float-top"><span class="mini-icon">⚡</span><div><b>Recharge complete</b><small>Demo preview</small></div><span class="check">✓</span></div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="screen-top"><span>9:41</span><span>●●● ▰</span></div>
+              <div class="screen-logo">ϟ</div><small class="screen-label">YOUR CONNECTION</small>
+              <h3>Stay<br>connected.</h3>
+              <div class="screen-data"><span>DATA BALANCE</span><b>2.0 GB <small>/ day</small></b><div class="progress"><i></i></div></div>
+              <div class="screen-bottom"><span>◉ Calls</span><span>▤ Data</span><span>⌁ More</span></div>
+            </div>
+          </div>
+          <div class="float-card float-bottom"><span class="signal-icon">◉</span><div><b>Plans for you</b><small>Explore your options</small></div></div>
+        </div>
+      </div>
+      <div class="hero-wave"></div>
+    </section>
+
+    <section class="recharge-section container" id="recharge">
+      <div class="section-heading centered">
+        <span class="eyebrow">GET STARTED IN A FEW CLICKS</span>
+        <h2>Recharge made <span>refreshingly easy.</span></h2>
+        <p>Enter your details and find the right plan for you.</p>
+      </div>
+      <form class="recharge-form" id="rechargeForm" novalidate>
+        <div class="form-grid">
+          <label class="field"><span>Mobile number</span><div class="input-wrap"><span class="input-prefix">+91</span><input id="mobileNumber" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit number" autocomplete="tel-national" required></div><small class="field-error" id="mobileError"></small></label>
+          <label class="field"><span>Telecom operator</span><select id="operator" required><option value="">Select operator</option><option>Jio</option><option>Airtel</option><option>Vi</option><option>BSNL</option></select></label>
+          <label class="field"><span>State / circle</span><select id="circle" required><option value="">Select your circle</option><option>Andhra Pradesh</option><option>Assam</option><option>Bihar & Jharkhand</option><option>Chennai</option><option>Delhi</option><option>Gujarat</option><option>Haryana</option><option>Karnataka</option><option>Kerala</option><option>Kolkata</option><option>Madhya Pradesh & Chhattisgarh</option><option>Maharashtra & Goa</option><option>Mumbai</option><option>North East</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Tamil Nadu</option><option>Uttar Pradesh (East)</option><option>Uttar Pradesh (West)</option><option>West Bengal</option></select></label>
+          <label class="field"><span>Recharge amount (₹)</span><div class="input-wrap amount-wrap"><span class="input-prefix">₹</span><input id="amount" type="number" min="1" placeholder="Enter amount" required></div></label>
+        </div>
+        <div class="form-footer"><p><span class="secure-icon">♢</span> Your details stay private and secure.</p><button class="btn btn-primary" type="submit">Browse recharge plans <span>→</span></button></div>
+      </form>
+      <div class="quick-amounts"><span>Popular amounts:</span><button data-amount="199">₹199</button><button data-amount="299">₹299</button><button data-amount="399">₹399</button><button data-amount="599">₹599</button></div>
+    </section>
+
+    <section class="plans-section section-pad" id="plans">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">PICK YOUR PERFECT PLAN</span><h2>Plans that keep you <span>going.</span></h2><p>Simple benefits. Great value. No surprises.</p></div>
+        <div class="plan-context" id="planContext">Choose a plan below, or enter your mobile details above to personalize your recharge.</div>
+        <div class="plans-grid" id="plansGrid"></div>
+      </div>
+    </section>
+
+    <section class="offers-section container section-pad" id="offers">
+      <div class="offer-banner"><div><span class="eyebrow light">A LITTLE EXTRA FOR YOU</span><h2>Good vibes.<br>Better recharges.</h2><p>Explore special demo offers and make every recharge count.</p><a href="#plans" class="btn btn-white">Explore plans <span>→</span></a></div><div class="offer-art"><div class="offer-disc">%</div><div class="offer-tag">EXTRA<br><b>VALUE</b></div><div class="offer-spark">✦</div></div></div>
+      <div class="offer-cards">
+        <article class="offer-card"><span class="offer-icon purple">✦</span><div><b>Welcome offer</b><p>Discover featured plans for your first demo recharge.</p></div><span class="offer-arrow">↗</span></article>
+        <article class="offer-card"><span class="offer-icon blue">⌁</span><div><b>Value picks</b><p>Compare popular plans and find your everyday fit.</p></div><span class="offer-arrow">↗</span></article>
+        <article class="offer-card"><span class="offer-icon green">♧</span><div><b>Easy & simple</b><p>Review all recharge details before proceeding.</p></div><span class="offer-arrow">↗</span></article>
+      </div>
+    </section>
+
+    <section class="about-section section-pad" id="about"><div class="container about-grid">
+      <div class="about-visual"><div class="about-orb"><span>ϟ</span></div><div class="about-note"><b>One simple place</b><small>for your recharge needs</small></div></div>
+      <div class="about-copy"><span class="eyebrow">ABOUT QUICKCHARGE</span><h2>Less time recharging.<br><span>More time living.</span></h2><p>QuickCharge is a front-end demonstration of a clean, convenient mobile recharge experience. Explore sample plans, review your selection, and see how a recharge journey can feel effortless.</p><div class="stats"><div><b>4</b><small>Operators</small></div><div><b>6</b><small>Sample plans</small></div><div><b>24/7</b><small>Always online demo</small></div></div></div>
+    </div></section>
+
+    <section class="history-section container section-pad" id="history"><div class="history-head"><div class="section-heading"><span class="eyebrow">YOUR ACTIVITY</span><h2>Recharge <span>history.</span></h2><p>Recent demo attempts saved on this device.</p></div><button class="btn btn-outline" id="clearHistory">Clear history</button></div><div id="historyList" class="history-list"></div></section>
+
+    <section class="faq-section section-pad"><div class="container faq-grid"><div class="section-heading"><span class="eyebrow">NEED A HAND?</span><h2>Frequently asked <span>questions.</span></h2><p>Quick answers to help you along the way.</p><div class="support-box" id="contact"><div class="support-icon">✉</div><div><b>Still have questions?</b><p>Our demo support team is here to help.</p><a href="mailto:support@quickcharge.example">Contact support →</a></div></div></div><div class="faq-list">
+      <details open><summary>How do I recharge my number?<span>＋</span></summary><p>Enter your 10-digit mobile number, choose your operator and circle, then browse the sample plans.</p></details>
+      <details><summary>Are these real recharge plans?<span>＋</span></summary><p>No. These are sample plans for a front-end project demonstration. Benefits and prices are illustrative.</p></details>
+      <details><summary>Will my payment be processed?<span>＋</span></summary><p>No real payment is collected. The payment step is a UI demo and will clearly tell you that no transaction has taken place.</p></details>
+      <details><summary>Where can I see previous attempts?<span>＋</span></summary><p>Your demo recharge attempts are stored in this browser using localStorage. Clearing browser data may remove them.</p></details>
+    </div></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-top"><div><a class="brand footer-brand" href="#home"><span class="brand-mark">ϟ</span><span>quick<span class="brand-accent">charge</span></span></a><p>Making connectivity feel effortless.</p></div><div class="footer-links"><a href="#home">Home</a><a href="#plans">Plans</a><a href="#offers">Offers</a><a href="#about">About</a><a href="#contact">Support</a></div><div class="socials"><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="X">𝕏</a></div></div><div class="container footer-bottom"><span>© <span id="year"></span> QuickCharge. Demo project.</span><span>Built for a smoother recharge experience.</span></div></footer>
+
+  <div class="modal-backdrop" id="paymentModal" aria-hidden="true">
+    <section class="payment-modal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+      <button class="modal-close" id="closeModal" aria-label="Close payment dialog">×</button>
+      <div class="modal-heading"><span class="modal-icon">ϟ</span><span class="eyebrow">REVIEW YOUR RECHARGE</span><h2 id="paymentTitle">Almost <span>there.</span></h2><p>Check your details before continuing.</p></div>
+      <div class="receipt">
+        <div><span>Mobile number</span><b id="receiptMobile">—</b></div><div><span>Operator & circle</span><b id="receiptOperator">—</b></div><div><span>Selected plan</span><b id="receiptPlan">—</b></div><div class="receipt-total"><span>Total amount</span><b id="receiptAmount">₹0</b></div>
+      </div>
+      <form id="paymentForm"><p class="payment-label">Choose a payment method</p><div class="payment-options">
+        <label><input type="radio" name="payment" value="UPI" checked><span>▣</span> UPI</label>
+        <label><input type="radio" name="payment" value="Debit Card"><span>▤</span> Debit card</label>
+        <label><input type="radio" name="payment" value="Credit Card"><span>▤</span> Credit card</label>
+        <label><input type="radio" name="payment" value="Net Banking"><span>⌂</span> Net banking</label>
+      </div><button class="btn btn-primary pay-button" type="submit">Continue to demo payment <span>→</span></button></form>
+      <p class="demo-disclaimer">Demo only — no money will be charged and no real payment will be processed.</p>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
